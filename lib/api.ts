@@ -12,6 +12,7 @@ interface FetchNotesParams {
   page: number;
   perPage: number;
   search?: string;
+  tag?: string;
 }
 
 const myKey = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
@@ -20,15 +21,20 @@ export const fetchNotes = async ({
   page,
   perPage,
   search,
+  tag,
 }: FetchNotesParams): Promise<NotesHttpResponse> => {
+  const params:FetchNotesParams={
+    page,
+    perPage,
+    search,
+};
+    if (tag && tag !== 'All') {
+    params.tag = tag;
+  }
   const response = await axios.get<NotesHttpResponse>(
     `https://notehub-public.goit.study/api/notes`,
     {
-      params: {
-        page,
-        perPage,
-        search,
-      },
+      params,
       headers: { Authorization: `Bearer ${myKey}` },
     },
   );

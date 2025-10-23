@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import css from './NotesPage.module.css';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
@@ -11,32 +11,39 @@ import ErrorMessage from '@/components/ErrorMessage/ErrorMessage';
 import Modal from '@/components/Modal/Modal';
 import NoteForm from '@/components/NoteForm/NoteForm';
 import { useDebounce } from 'use-debounce';
-import {keepPreviousData, useQuery, useQueryClient,} from '@tanstack/react-query';
+import {
+  keepPreviousData,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 
 interface NotesClientProps {
   initialPage: number;
   initialPerPage: number;
   initialSearch: string;
+  tag?: string;
 }
 
 export default function NotesClient({
   initialPage,
   initialPerPage,
   initialSearch,
-}: NotesClientProps)  {
-    const [currentPage, setCurrentPage] = useState(initialPage);
+  tag,
+}: NotesClientProps) {
+  const [currentPage, setCurrentPage] = useState(initialPage);
   const [searchNote, setSearchNote] = useState(initialSearch);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const queryClient = useQueryClient();
   const [debouncedSearch] = useDebounce(searchNote, 500);
 
   const { data, isLoading, isError, isSuccess } = useQuery<NotesHttpResponse>({
-    queryKey: ['notes', currentPage, debouncedSearch],
+    queryKey: ['notes', currentPage, debouncedSearch, tag],
     queryFn: () =>
       fetchNotes({
         page: currentPage,
         perPage: initialPerPage,
         search: debouncedSearch.trim(),
+        tag,
       }),
     placeholderData: keepPreviousData,
   });
@@ -50,6 +57,12 @@ export default function NotesClient({
       toast.error('No notes found for your search.', { id: 'no-results' });
     }
   }, [isSuccess, data?.notes, debouncedSearch]);
+
+  useEffect(() => {
+    if (isSuccess && tag !== 'All' && debouncedSearch.trim() === '' && data?.notes.length === 0) {
+      toast.error('No notes found in this category.', { id: 'no-results' });
+    }
+  }, [isSuccess, data?.notes, debouncedSearch, tag]);
 
   const handleChange = (query: string) => {
     setCurrentPage(1);
@@ -83,7 +96,6 @@ export default function NotesClient({
         <button onClick={openModal} className={css.button}>
           Create note +
         </button>
-        {/* Кнопка створення нотатки */}
       </header>
       {isLoading && <Loader />}
       {isError && <ErrorMessage />}

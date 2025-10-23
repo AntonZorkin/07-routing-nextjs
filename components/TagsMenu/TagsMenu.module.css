@@ -1,0 +1,63 @@
+.menuContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menuButton {
+  font: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 1;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.menuList {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menuItem {
+  margin: 0;
+  padding: 0;
+}
+
+.menuLink {
+  display: inline-block;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.1s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+  line-height: 1;
+}
+
+.menuLink:hover,
+.menuLink:focus-visible {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .menuContainer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .menuList {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

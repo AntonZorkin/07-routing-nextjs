@@ -2,21 +2,29 @@
 import {QueryClient,dehydrate, HydrationBoundary,} from '@tanstack/react-query';
 import { fetchNotes } from '@/lib/api';
 import NotesClient from './Notes.client';
+import toast from 'react-hot-toast';
+
 
 const INITIAL_PAGE = 1;
 const INITIAL_PER_PAGE = 12;
 const INITIAL_SEARCH = '';
+type Props = {
+  params:{slug: string[] };
+};
 
-export default async function NotesPage() {
+
+export default async function NotesPage({params}:Props) {
+  const tag = params.slug[0] === 'All' ? undefined : params.slug[0];
   const queryClient = new QueryClient();
   try {
     await queryClient.prefetchQuery({
-      queryKey: ['notes', INITIAL_PAGE, INITIAL_SEARCH],
+      queryKey: ['notes', INITIAL_PAGE, INITIAL_SEARCH, tag],
       queryFn: () =>
         fetchNotes({
           page: INITIAL_PAGE,
           perPage: INITIAL_PER_PAGE,
           search: INITIAL_SEARCH,
+          tag,
         }),
     });
   } catch (err: unknown) {
@@ -30,6 +38,7 @@ export default async function NotesPage() {
         initialPage={INITIAL_PAGE}
         initialPerPage={INITIAL_PER_PAGE}
         initialSearch={INITIAL_SEARCH}
+        tag={tag}
       />
     </HydrationBoundary>
   );
