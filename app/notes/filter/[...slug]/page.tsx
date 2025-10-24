@@ -9,17 +9,14 @@ import NotesClient from './Notes.client';
 const INITIAL_PAGE = 1;
 const INITIAL_PER_PAGE = 12;
 const INITIAL_SEARCH = '';
-// type Props = {
-//   params?: { slug?: string[] };
-// };
 
-export default async function NotesPage({
-  params,
-}: {
-  params: { slug?: string[] };
-}) {
-  const tag =
-    params.slug?.[0]?.toLowerCase() === 'all' ? undefined : params.slug?.[0];
+type Props = {
+  params: Promise<{ slug: string[] }>;
+};
+
+export default async function NotesPage({ params }: Props) {
+  const { slug } = await params;
+  const tag = slug?.[0]?.toLowerCase() === 'all' ? undefined : slug?.[0];
   
   const queryClient = new QueryClient();
   

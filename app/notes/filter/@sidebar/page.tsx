@@ -11,6 +11,11 @@ const SidebarNotes = () => {
           </Link>
         </li>
         <li className={css.menuItem}>
+          <Link href={`/notes/filter/Todo`} className={css.menuLink}>
+            Todo
+          </Link>
+        </li>
+        <li className={css.menuItem}>
           <Link href={`/notes/filter/Work`} className={css.menuLink}>
             Work
           </Link>
@@ -28,11 +33,6 @@ const SidebarNotes = () => {
         <li className={css.menuItem}>
           <Link href={`/notes/filter/Shopping`} className={css.menuLink}>
             Shopping
-          </Link>
-        </li>
-        <li className={css.menuItem}>
-          <Link href={`/notes/filter/Todo`} className={css.menuLink}>
-            Todo
           </Link>
         </li>
       </ul>
