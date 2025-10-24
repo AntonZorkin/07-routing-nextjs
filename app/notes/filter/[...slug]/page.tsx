@@ -1,21 +1,28 @@
-
-import {QueryClient,dehydrate, HydrationBoundary,} from '@tanstack/react-query';
+import {
+  QueryClient,
+  dehydrate,
+  HydrationBoundary,
+} from '@tanstack/react-query';
 import { fetchNotes } from '@/lib/api';
 import NotesClient from './Notes.client';
-import toast from 'react-hot-toast';
-
 
 const INITIAL_PAGE = 1;
 const INITIAL_PER_PAGE = 12;
 const INITIAL_SEARCH = '';
-type Props = {
-  params:{slug: string[] };
-};
+// type Props = {
+//   params?: { slug?: string[] };
+// };
 
-
-export default async function NotesPage({params}:Props) {
-  const tag = params.slug[0] === 'All' ? undefined : params.slug[0];
+export default async function NotesPage({
+  params,
+}: {
+  params: { slug?: string[] };
+}) {
+  const tag =
+    params.slug?.[0]?.toLowerCase() === 'all' ? undefined : params.slug?.[0];
+  
   const queryClient = new QueryClient();
+  
   try {
     await queryClient.prefetchQuery({
       queryKey: ['notes', INITIAL_PAGE, INITIAL_SEARCH, tag],
@@ -28,7 +35,7 @@ export default async function NotesPage({params}:Props) {
         }),
     });
   } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Unknown error';
+    const message = err instanceof Error ? err.message : 'Unknown error';
     throw new Error(`Could not fetch the list of notes. ${message}`);
   }
 

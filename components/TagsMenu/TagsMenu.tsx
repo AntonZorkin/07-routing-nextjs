@@ -7,6 +7,7 @@ const TagsMenu = () => {
   return (
     <div className={css.menuContainer}>
       <button className={css.menuButton}>Notes ▾</button>
+
       <ul className={css.menuList}>
         <li className={css.menuItem}>
           <Link href={`/notes/filter/All`} className={css.menuLink}>

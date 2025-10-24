@@ -6,13 +6,17 @@ import TanStackProvider from '@/components/TanStackProvider/TanStackProvider';
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+  modal,
+}: {
+  children: React.ReactNode;
+  modal: React.ReactNode;
+}) {
   return (
     <html lang="en">
       <body>
         <TanStackProvider>
           <Header />
-          <main>{children}</main>
+          <main>{children}{modal}</main>
           <Footer />
           <Toaster position="top-center" />
         </TanStackProvider>

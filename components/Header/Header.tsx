@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import css from './Header.module.css';
-import TagsMenu from '../TagsMenu/TagsMenu';
+// import TagsMenu from '../TagsMenu/TagsMenu';
 
 export default function Header() {
   return (
@@ -14,7 +14,7 @@ export default function Header() {
             <Link href="/">Home</Link>
           </li>
           <li>
-            <TagsMenu/>
+            <Link href="/notes/filter/all">Notes</Link>
           </li>
         </ul>
       </nav>

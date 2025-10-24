@@ -7,17 +7,13 @@ import { fetchNoteById } from '@/lib/api';
 import NoteDetailsClient from './NoteDetails.client';
 
 type PageProps = {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 };
 
 const NoteDetails = async ({ params }: PageProps) => {
     const queryClient = new QueryClient();
     
-  const { id } = await params;
-    // const noteId = Number(id);
-    // if (!Number.isFinite(noteId) || noteId <= 0) {
-    // throw new Error("Invalid note id");
-    // }
+  const { id } = params;
     
   try {
     await queryClient.prefetchQuery({
