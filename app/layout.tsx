@@ -16,7 +16,7 @@ export default function RootLayout({
       <body>
         <TanStackProvider>
           <Header />
-          <main>{children}{modal}</main>
+          <main className="content">{children}{modal}</main>
           <Footer />
           <Toaster position="top-center" />
         </TanStackProvider>

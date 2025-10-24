@@ -1,18 +1,13 @@
-import Modal from '@/components/Modal/Modal';
+// import Modal from '@/components/Modal/Modal';
 import { fetchNoteById } from '@/lib/api';
+import NotePreviewClient from './NotePreview.client';
 
-type Props = {
+export default async function NotePreview({
+  params,
+}: {
   params: { id: string };
-};
+}) {
+  const note = await fetchNoteById(params.id);
 
-export default async function NotePreview({ params }: Props) {
-  const { id } = params;          // без await
-  const note = await fetchNoteById(id);
-
-  return (
-    <Modal>
-      <h2>{note.title}</h2>
-      <p>{note.content}</p>
-    </Modal>
-  );
+  return <NotePreviewClient title={note.title} content={note.content} />;
 }
